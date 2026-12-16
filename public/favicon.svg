@@ -1,0 +1,15 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="nibh-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="nibh-navy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13294B" />
+      <stop offset="100%" stop-color="#071120" />
+    </linearGradient>
+  </defs>
+  <path d="M32 4L56 17V47L32 60L8 47V17L32 4Z" fill="url(#nibh-navy)" stroke="url(#nibh-gold)" stroke-width="2.4" />
+  <path d="M35.5 16L22 34.5H31.5L28.5 48L42 29.5H32.5L35.5 16Z" fill="url(#nibh-gold)" />
+</svg>

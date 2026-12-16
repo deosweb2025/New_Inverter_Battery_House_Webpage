@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+}
+
+/* Power-Energy Animated Card Border Effect (Royal Blue & Electric Amber-Gold) */
+@keyframes border-rotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animated-border-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  padding: 1.5px;
+  background: rgba(2, 132, 199, 0.16);
+  box-shadow: 0 10px 30px -12px rgba(10, 22, 40, 0.08);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.animated-border-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  height: 220%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 255deg,
+    #0284c7 295deg,
+    #f59e0b 330deg,
+    #38bdf8 350deg,
+    transparent 360deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: border-rotate 5.5s linear infinite;
+  opacity: 0.45;
+  transition: opacity 0.35s ease;
+  z-index: 0;
+}
+
+.animated-border-card:hover::before {
+  opacity: 1;
+  animation-duration: 2.8s;
+}
+
+.animated-border-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 48px -15px rgba(2, 132, 199, 0.2);
+}
+
+.animated-border-card-inner {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  border-radius: calc(1.25rem - 1.5px);
+  height: 100%;
+}
+
+/* Footer Animated Texture Effect */
+@keyframes texture-drift {
+  0% {
+    background-position: 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position: 48px 48px, -48px 48px;
+  }
+}
+
+.footer-animated-texture {
+  background-image:
+    radial-gradient(rgba(245, 158, 11, 0.22) 1px, transparent 1px),
+    radial-gradient(rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px, 36px 36px;
+  background-position: 0 0, 12px 12px;
+  animation: texture-drift 18s linear infinite;
+}
+
+.about-animated-texture {
+  background-image:
+    radial-gradient(rgba(2, 132, 199, 0.22) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(245, 158, 11, 0.18) 1.5px, transparent 1.5px);
+  background-size: 28px 28px, 42px 42px;
+  background-position: 0 0, 14px 14px;
+  animation: texture-drift 14s linear infinite;
+}
+
+/* Animated Gradient Text Shimmer */
+@keyframes text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-power-text {
+  background: linear-gradient(
+    90deg,
+    #fde047 0%,
+    #f59e0b 25%,
+    #38bdf8 50%,
+    #fbbf24 75%,
+    #fde047 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 4s ease-in-out infinite;
+}
+
+.animated-gradient-btn {
+  background: linear-gradient(
+    90deg,
+    #38bdf8 0%,
+    #fbbf24 35%,
+    #f59e0b 65%,
+    #38bdf8 100%
+  );
+  background-size: 200% auto;
+  color: #0a1628;
+  animation: text-shimmer 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-border-card::before,
+  .footer-animated-texture,
+  .animated-power-text,
+  .animated-gradient-btn {
+    animation: none;
+  }
+}
